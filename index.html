@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive 3D Particles</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.9/+esm"
+        }
+      }
+    </script>
+</head>
+
+<body>
+    <div id="app">
+        <canvas id="canvas"></canvas>
+        <video id="webcam" autoplay playsinline></video>
+
+        <div id="ui-container">
+            <h1>Particle Controller</h1>
+
+            <div class="control-group">
+                <label>Shape</label>
+                <div class="shape-buttons">
+                    <button data-shape="heart" class="active">Heart</button>
+                    <button data-shape="flower">Flower</button>
+                    <button data-shape="saturn">Saturn</button>
+                    <button data-shape="spiral">Statue</button>
+                    <button data-shape="fireworks">Fireworks</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Color</label>
+                <input type="color" id="colorPicker" value="#ff0055">
+            </div>
+
+            <div class="status">
+                <span id="handStatus">Waiting for camera...</span>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
